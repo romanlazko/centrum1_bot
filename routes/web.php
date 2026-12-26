@@ -24,21 +24,23 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::controller(TelegramChatController::class)->prefix('chat')->group(function () {
-        Route::get('/', 'index')->name('chat.index');
-        Route::get('/{telegram_chat}', 'show')->name('chat.show');
-        Route::post('/send_message/{telegram_chat}', 'send_message')->name('chat.send_message');
-    });
-    
-    Route::prefix('advertisement')->group(function () {
-        Route::get('/', Advertisement::class)->name('advertisement.index');
-        Route::get('/{advertisement}', AdvertisementLogs::class)->name('advertisement.logs');
-    }); 
+    Route::middleware('role:super-duper-admin')->group(function () {
+        Route::controller(TelegramChatController::class)->prefix('chat')->group(function () {
+            Route::get('/', 'index')->name('chat.index');
+            Route::get('/{telegram_chat}', 'show')->name('chat.show');
+            Route::post('/send_message/{telegram_chat}', 'send_message')->name('chat.send_message');
+        });
 
-    Route::prefix('questionnaire')->group(function () {
-        Route::get('/', Questionnaires::class)->name('questionnaire.index');
-        Route::get('/{questionnaire}', Answers::class)->name('questionnaire.show');
-    }); 
+        Route::prefix('advertisement')->group(function () {
+            Route::get('/', Advertisement::class)->name('advertisement.index');
+            Route::get('/{advertisement}', AdvertisementLogs::class)->name('advertisement.logs');
+        }); 
+
+        Route::prefix('questionnaire')->group(function () {
+            Route::get('/', Questionnaires::class)->name('questionnaire.index');
+            Route::get('/{questionnaire}', Answers::class)->name('questionnaire.show');
+        });
+    });
 });
 
 Route::get('/cron', function () {

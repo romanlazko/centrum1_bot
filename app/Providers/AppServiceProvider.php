@@ -5,8 +5,10 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
+use Livewire\Livewire;
 use Romanlazko\Telegram\App\Bot;
 use Romanlazko\Telegram\Models\TelegramBot;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -29,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
             return $user->hasRole('super-duper-admin');
         });
 
-
+        // Livewire re-applies only the middleware listed here on /livewire/update requests.
+        Livewire::addPersistentMiddleware([
+            RoleMiddleware::class,
+        ]);
     }
 }
