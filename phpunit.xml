@@ -28,6 +28,8 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
+        <env name="CRON_SECRET" value="cron-testing"/>
+        <env name="TELEGRAM_WEBHOOK_SECRET" value="webhook-testing"/>
         <env name="SUPER_ADMIN_PASSWORD" value="testing-only"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
     </php>

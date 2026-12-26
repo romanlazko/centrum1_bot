@@ -4,6 +4,7 @@ use App\Http\Controllers\AdvertisementController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TelegramChatController;
+use App\Http\Middleware\VerifyCronToken;
 use App\Livewire\Answers;
 use App\Livewire\Questionnaires;
 use App\Livewire\Telegram\Advertisement;
@@ -45,6 +46,6 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/cron', function () {
     return Artisan::call('queue:work --max-time=300 --stop-when-empty');
-})->name('cron');
+})->middleware(VerifyCronToken::class)->name('cron');
 
 require __DIR__.'/auth.php';
